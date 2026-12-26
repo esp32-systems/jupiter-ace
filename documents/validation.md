@@ -17,3 +17,7 @@ From a collection, each was started by a script, and pictures of them were looke
 | Recordings, `.wav` | 157 | 156 were heard without a mistake. The other's is damaged |
 
 They were started, and not played.
+
+## On the board
+
+At full speed, 50 frames a second. A game takes about a twentieth of core 0, and flat out it is 22 times real speed. Forth, Atic Raid, Frogger, the menu and the debugger were seen.

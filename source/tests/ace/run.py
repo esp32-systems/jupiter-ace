@@ -166,8 +166,9 @@ def Waiting(work):                                                              
     code = [ 0xFB,0x3E,0x7F,0xDB,0xFE,0x0F,0x38,0xF9 ]                                      # EI ; LD A,7F ; IN A,(FE) ; RRCA ; JR C
     snap = os.path.join(work,"t.ace");Snapshot(snap,bytes(code + HERE_FOR_EVER))
     Recording(struct.pack("<H",26) + bytes(26),os.path.join(work,"t.wav"),False)
-    for name,first,turns in (("Waiting for a key doesn't turn the tape",0xFB,False),("but a loader does",0xF3,True)):
-        Snapshot(snap,bytes([ first ] + code[1:] + HERE_FOR_EVER))
+    slow = [ 0xF3,0x06,0,0x10,0xFE ] + code[1:-1] + [ 0xF4 ]                                # As BEEP looks for BREAK
+    for name,first,turns in (("nor does BEEP, which looks for BREAK",None,False),("Waiting for a key doesn't turn the tape",0xFB,False),("but a loader does",0xF3,True)):
+        Snapshot(snap,bytes((slow if first is None else [ first ] + code[1:]) + HERE_FOR_EVER))
         with socket.socket() as s: s.bind(("127.0.0.1",0));port = str(s.getsockname()[1])
         p = subprocess.Popen([PROGRAM,"-storage",work,"-headless","-tape","/t.wav","-start","/t.ace","-control",port],stdout = subprocess.DEVNULL,stderr = subprocess.DEVNULL)
         try:

@@ -39,6 +39,7 @@
 #define MOST            (1024 * 1024)                                               // The biggest .tap
 #define MOST_PULSES     (4 * 1024 * 1024)
 #define QUIET_FRAMES    (50)                                                        // After it is written, before it is saved
+#define LOADER_GAP      (1000)                                                      // T-states between a loader's reads, at the most
 #define LOADER_READS    (60)                                                        // One after another : it is a loader
 #define STILL_TURNS     (MCH_CLOCK / 25)                                            // and this long after the last
 
@@ -174,8 +175,11 @@ static int _NextPulse(void) {
 
 bool KEEPINRAM(TAPRead)(int row,int64_t now) {
     static int reads = 0;
+    static int64_t lastRead = 0;
+    const bool isSoon = now - lastRead < LOADER_GAP;                                // (BEEP looks for BREAK, but only every 6582.)
     if (tape == NULL && pulses == NULL) return false;
-    if (row != 0x7F || z80.iff1) { reads = 0;return level; }                        // (A loader turns interrupts off. A game that waits for a key doesn't.)
+    lastRead = now;
+    if (row != 0x7F || z80.iff1 || !isSoon) { reads = 0;return level; }                        // (A loader turns interrupts off. A game that waits for a key doesn't.)
     if (++reads < LOADER_READS) return level;
     if (!turning) { turning = true;changeAt = now; }
     stopAt = now + STILL_TURNS;
