@@ -30,6 +30,7 @@
 #include "common_module.h"
 #include "storage_module.h"
 #include "ace_module.h"
+#include "z80_module.h"
 #ifndef RUNTIME
 #include "esp_heap_caps.h"
 #endif
@@ -174,7 +175,7 @@ static int _NextPulse(void) {
 bool KEEPINRAM(TAPRead)(int row,int64_t now) {
     static int reads = 0;
     if (tape == NULL && pulses == NULL) return false;
-    if (row != 0x7F) { reads = 0;return level; }
+    if (row != 0x7F || z80.iff1) { reads = 0;return level; }                        // (A loader turns interrupts off. A game that waits for a key doesn't.)
     if (++reads < LOADER_READS) return level;
     if (!turning) { turning = true;changeAt = now; }
     stopAt = now + STILL_TURNS;

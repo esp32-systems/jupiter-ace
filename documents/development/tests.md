@@ -8,4 +8,5 @@
 - The pitch of `BEEP` and of the AY-3-8910.
 - Typing every character.
 - Saving at once and as waves, which must be the same, and loading at once, as waves, from a recording and from a poor one.
+- That waiting for a key doesn't turn the tape.
 - The joysticks.

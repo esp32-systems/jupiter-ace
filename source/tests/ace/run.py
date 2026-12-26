@@ -162,6 +162,21 @@ def Tapes(work):
     screen = Screen(Run(work,1500,"-start","/t.tap","-type","other\\n")[0])
     Check("A file without its checks, started",any("*42 *42" in l for l in screen),str(screen[:6]))
 
+def Waiting(work):                                                                          # Waiting for SPACE isn't listening to a tape
+    code = [ 0xFB,0x3E,0x7F,0xDB,0xFE,0x0F,0x38,0xF9 ]                                      # EI ; LD A,7F ; IN A,(FE) ; RRCA ; JR C
+    snap = os.path.join(work,"t.ace");Snapshot(snap,bytes(code + HERE_FOR_EVER))
+    Recording(struct.pack("<H",26) + bytes(26),os.path.join(work,"t.wav"),False)
+    for name,first,turns in (("Waiting for a key doesn't turn the tape",0xFB,False),("but a loader does",0xF3,True)):
+        Snapshot(snap,bytes([ first ] + code[1:] + HERE_FOR_EVER))
+        with socket.socket() as s: s.bind(("127.0.0.1",0));port = str(s.getsockname()[1])
+        p = subprocess.Popen([PROGRAM,"-storage",work,"-headless","-tape","/t.wav","-start","/t.ace","-control",port],stdout = subprocess.DEVNULL,stderr = subprocess.DEVNULL)
+        try:
+            time.sleep(1.5)
+            import control
+            answer = control.Link("tcp:127.0.0.1:" + port).Command("TAPE").split(" ")
+            Check(name,(answer[1] == "1") == turns,str(answer))
+        finally: p.terminate();p.wait()
+
 def Recording(data,name,isNoisy):
     pulses,at,isHeader = [],0,True
     while at < len(data):
@@ -200,7 +215,7 @@ def Joystick(work):
 
 if __name__ == "__main__":
     os.environ.update(SDL_VIDEODRIVER = "dummy",SDL_AUDIODRIVER = "dummy")
-    for part in (Memory,Times,Picture,Sound,Keyboard,Tapes,Joystick):
+    for part in (Memory,Times,Picture,Sound,Keyboard,Tapes,Waiting,Joystick):
         with tempfile.TemporaryDirectory() as work: part(work)
     print("{0} wrong".format(wrong))
     sys.exit(wrong != 0)
