@@ -20,4 +20,4 @@ They were started, and not played.
 
 ## On the board
 
-At full speed, 50 frames a second. A game takes about a twentieth of core 0, and flat out it is 22 times real speed. Forth, Atic Raid, Frogger, the menu and the debugger were seen.
+At full speed, 50 frames a second. A game takes about 7% of core 0, and flat out it is 22 times real speed. Forth, Atic Raid, Frogger, the menu and the debugger were seen.
