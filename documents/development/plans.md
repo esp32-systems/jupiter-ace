@@ -11,6 +11,6 @@ The Jupiter Ace, for the Olimex ESP32-P4-PC, Linux and Windows, by `/aux/systems
 - [x] The menu, settings, turbo and debugger.
 - [x] Its tests, and the documents.
 - [x] On the board, at full speed.
-- [ ] Its repository, and version 1.0.
+- [x] Its repository, and version 1.0.
 
 `../todo.md` has what could come after.
