@@ -219,8 +219,8 @@ static inline __attribute__((always_inline)) void _Write(uint16_t a,uint8_t d) {
 int Z80Execute(int cycles) { return DBGExecute(cycles); }
 
 static void _DebugInfo(int line,char *buffer) {
-    if (line == 0) sprintf(buffer,"RAM %dK",3 + banks * 16);
-    if (line == 1) sprintf(buffer,"LN %3d",lineNow);
+    if (line == 0) sprintf(buffer,"RAM\t%dK",3 + banks * 16);
+    if (line == 1) sprintf(buffer,"LN\t%d",lineNow);
 }
 #endif
 
@@ -330,6 +330,9 @@ static void KEEPINRAM(_RunLine)(void) {
 }
 
 void KEEPINRAM(MCHRunFrame)(bool draw) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     const uint64_t before = z80.totalCycles;
     rate = turbo ? turboRate : 1;
     KEYUpdate();TAPUpdate();
