@@ -2,7 +2,7 @@
 
 ## Not released yet
 
-- **Its directories on the SD card have the same name as the project** : `/ace` is now `/jupiter-ace`, and `/roms/ace` is `/roms/jupiter-ace`. Rename yours, or it won't find your files.
+- **On the SD card, everything is in `/jupiter-ace`** : the ROMs in `/jupiter-ace/system`, which were in `/roms`. It was `/ace` for the rest. Move yours, or it won't find them.
 
 ## 28th December 2026 : version 1.1
 
