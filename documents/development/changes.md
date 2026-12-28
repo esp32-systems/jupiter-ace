@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/jupiter-ace`** : the ROMs in `/jupiter-ace/system`, which were in `/roms`. It was `/ace` for the rest. Move yours, or it won't find them.
 
