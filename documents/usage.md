@@ -80,7 +80,7 @@ Letters, numbers and signs give what is on your own keyboard. These are differen
 
 ## The menu
 
-Arrow keys move and change, and RETURN chooses. What you choose is kept in `ace.cfg`, which is in `/ace` on the board.
+Arrow keys move and change, and RETURN chooses. What you choose is kept in `ace.cfg`, which is in `/jupiter-ace` on the board.
 
 - **Memory** needs a restart. 19K suits most.
 - **ETI's colour board** : a few programs use it. The others stay black and white.

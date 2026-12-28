@@ -133,7 +133,7 @@ int MAINPROGRAM(void) {
     SNDInitialise();
     NETInitialise();
     if (!MCHInitialise()) { LOG("Not enough memory");return 1; }
-    if (!ROMLoad("ace",roms,CTLUpdate)) return 1;
+    if (!ROMLoad("jupiter-ace",roms,CTLUpdate)) return 1;
     if (roms[0].data != NULL) MCHSetROM(roms[0].data);
     const bool hasSound = AUDInitialise(SNDGetSampleFrequency());
     INPInitialise();

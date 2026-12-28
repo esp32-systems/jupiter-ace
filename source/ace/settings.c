@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/ace.cfg"
 #else
-#define DIRECTORY       "/ace"
-#define FILE_NAME       "/ace/ace.cfg"                                                  // The rest of the card is for other things.
+#define DIRECTORY       "/jupiter-ace"
+#define FILE_NAME       "/jupiter-ace/ace.cfg"                                                  // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 #define USUAL_VOLUME    (70)

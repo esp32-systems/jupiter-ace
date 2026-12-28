@@ -24,7 +24,7 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | `rm <file> ...` | delete files, or empty directories |
 | `mv <old> <new>` | rename a file |
 | `mkdir <dir>` | make a directory |
-| `roms [local dir]` | put the ROMs in /roms/ace (from build/roms/ace) |
+| `roms [local dir]` | put the ROMs in /roms/jupiter-ace (from build/roms/jupiter-ace) |
 
 ## Disks, tapes and cartridges
 
