@@ -3,6 +3,7 @@
 ## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/jupiter-ace`** : the ROMs in `/jupiter-ace/system`, which were in `/roms`. It was `/ace` for the rest. Move yours, or it won't find them.
+- **The menu's lists start in `/jupiter-ace`**, if it is there and nothing has been chosen yet, and not at the top of the card. New tapes are put there too.
 
 ## 28th December 2026 : version 1.1
 

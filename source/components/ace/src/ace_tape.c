@@ -35,6 +35,15 @@
 #include "esp_heap_caps.h"
 #endif
 
+//
+//      Where a new tape goes : on the board, in the computer's own directory.
+//
+#ifdef RUNTIME
+#define HOME            ""
+#else
+#define HOME            "/jupiter-ace"
+#endif
+
 #define HEADER          (26)                                                        // With its check
 #define MOST            (1024 * 1024)                                               // The biggest .tap
 #define MOST_PULSES     (4 * 1024 * 1024)
@@ -437,7 +446,7 @@ bool TAPInsert(const char *name) {
  */
 bool TAPNew(char *name,int size) {
     for (int n = 1;n < 1000;n++) {
-        snprintf(name,size,"/tape%d.tap",n);
+        snprintf(name,size,HOME "/tape%d.tap",n);
         const int32_t h = FSOpenMode(name,FSMODE_READ);
         if (h >= 0) { FSClose(h);continue; }
         return FSCreate(name) >= 0 && TAPInsert(name);

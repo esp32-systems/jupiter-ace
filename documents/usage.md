@@ -89,7 +89,7 @@ Arrow keys move and change, and RETURN chooses. What you choose is kept in `ace.
 
 ## Saving
 
-"New tape, to save on" makes `tape1.tap`, or the next number, and puts it in. Then `save name` keeps your words, and `load name` gets them back. Saving adds to the end of the tape.
+"New tape, to save on" makes `tape1.tap`, or the next number, and puts it in (on the board, in `/jupiter-ace`). Then `save name` keeps your words, and `load name` gets them back. Saving adds to the end of the tape.
 
 ## Controlling it from the PC
 
