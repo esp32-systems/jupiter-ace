@@ -91,7 +91,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/jupiter-ace",&info) >= 0 && info.isDirectory) strcpy(directory,"/jupiter-ace");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/jupiter-ace",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/jupiter-ace");
 }
 
 static void _Open(void);

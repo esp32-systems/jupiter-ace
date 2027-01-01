@@ -25,7 +25,7 @@ FRAME_RATE = 50   # Or 60, for typing's time
 REGISTERS = [ "AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","IFF" ]
 FLAGS = ("AF","SZ5H3PNC")
 JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16,"fire2":32 }
-START_DIRECTORY = "/jupiter-ace"
+START_DIRECTORY = "/software/jupiter-ace"
 
 @Command("reset [ram]","turn it off and on, perhaps with 3, 19, 35 or 51 K")
 def ResetCommand(link,storage,words,args):

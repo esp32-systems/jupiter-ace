@@ -41,7 +41,7 @@
 #ifdef RUNTIME
 #define HOME            ""
 #else
-#define HOME            "/jupiter-ace"
+#define HOME            "/software/jupiter-ace"
 #endif
 
 #define HEADER          (26)                                                        // With its check
