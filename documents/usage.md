@@ -29,7 +29,7 @@ It needs a C compiler, CMake and SDL3. `build/ace --help` lists the options.
 
 ## Starting a game
 
-Print Screen opens the menu. "Start a file" takes a `.tap`, a `.wav` or a `.ace`.
+Ctrl-F11 opens the menu. "Start a file" takes a `.tap`, a `.wav` or a `.ace`.
 
 A tape is loaded, and the word that seems to start it is run : `RUN`, `GO`, or the newest one. **If nothing happens**, type `vlist` to see its words, the newest first, and then the likely one. Few say which it is.
 
@@ -41,7 +41,7 @@ By hand, choose "Tape" in the menu, then type `load name`. Any other name lists 
 
 | | |
 | --- | --- |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Scroll Lock | The debugger |
 | Ctrl-F12 | Turbo |
 | Ctrl-Escape | Restart, as if it was turned off and on |
@@ -94,7 +94,7 @@ Arrow keys move and change, and RETURN chooses. What you choose is kept in `ace.
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
 control.py shot   save the display, as shot.png

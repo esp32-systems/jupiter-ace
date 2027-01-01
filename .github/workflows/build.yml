@@ -64,8 +64,10 @@ jobs:
         run: |
           mkdir -p out && cp build/ace LICENSE NOTICE documents/*.md out/ && cp -r software out/
           cp -L ~/sdl/lib/libSDL3.so.0 out/
+          cp source/shared/scripts/control.py source/scripts/machine.py out/
           patchelf --set-rpath '$ORIGIN' out/ace
           out/ace --help
+          python3 -B out/control.py -h >/dev/null
           tar czf ace-linux.tar.gz --transform 's,^out,ace,' out
       - uses: actions/upload-artifact@v7
         with: { name: ace-linux, path: ace-linux.tar.gz, if-no-files-found: error }
@@ -82,6 +84,7 @@ jobs:
         run: |
           make -C source/ace windows
           cp LICENSE NOTICE documents/*.md build/windows/ && cp -r software build/windows/
+          cp source/shared/scripts/control.py source/scripts/machine.py build/windows/
       - uses: actions/upload-artifact@v7
         with: { name: ace-windows, path: build/windows, if-no-files-found: error }
 
@@ -95,7 +98,7 @@ jobs:
       - name: It runs
         shell: bash
         run: |
-          cd ace && ./ace.exe --help
+          cd ace && ./ace.exe --help && python -X utf8 -B control.py -h >/dev/null
           mkdir card && ./ace.exe -storage card -headless -speed 0 -frames 100 -dump dump.bin && test "$(wc -c <dump.bin)" = 65536
 
   board:
