@@ -66,7 +66,7 @@ endif()
 
 include_directories(${LIBDIR}/include)
 foreach(part common display usb keyboard hid sound storage roms network z80 ay8910 ace control)
-    if (EXISTS ${LIBDIR}/${part})
+    if (EXISTS ${LIBDIR}/${part}/src)
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
         include_directories(${SHARED_DIR}/${part}/include)
@@ -125,7 +125,7 @@ file(GLOB_RECURSE SHARED_LIB
     "${LIBDIR}/ace/src/*.c"
     "${LIBDIR}/ay8910/src/*.c"
     "${LIBDIR}/control/src/*.c"
-    "${LIBDIR}/z80/src/*.c"
+    "${PARTS_DIR}/z80/src/*.c"
     "${SHARED_DIR}/network/src/network.c")
 if (CPU_DEBUGGER)
     file(GLOB debugger_sources "${LIBDIR}/z80/debugger/*.c")
