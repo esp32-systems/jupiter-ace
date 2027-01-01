@@ -1,5 +1,6 @@
 # The rest
 
+- What all the emulators share (the display, USB, storage, network and so on) is a submodule, `source/shared`, from https://github.com/esp32-systems/components. Clone with `--recurse-submodules`, or the build fetches it. A part in `source/components` is used before one that is there.
 - `z80` : the Z80, and its debugger. From `sam-coupe`, where it was checked.
 - `ay8910` : the sound chip. From `nabu`.
 - `display`, `keyboard`, `hid`, `usb`, `storage`, `sound`, `roms`, `common` and `control` : the same. `source/runtime` is what stands in for the board on the PC, with SDL3.
