@@ -27,7 +27,7 @@ FLAGS = ("AF","SZ5H3PNC")
 JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16,"fire2":32 }
 START_DIRECTORY = "/software/jupiter-ace"
 
-@Command("reset [ram]","turn it off and on, perhaps with 3, 19, 35 or 51 K")
+@Command("reset [ram]","turn it off and on, perhaps with 3, 19, 35 or 51 K",words = (0,1))
 def ResetCommand(link,storage,words,args):
     if len(words) > 1 or (words and words[0] not in ("3","19","35","51")): raise ControlError("reset [3 | 19 | 35 | 51]")
     link.Command("RESET",*[ "{0:X}".format(int(w) // 16) for w in words ])
